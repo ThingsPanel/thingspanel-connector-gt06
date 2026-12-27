@@ -5,7 +5,7 @@
   "description": "GT06 TCP (Concox v1.8.1) read-only connector",
   "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
   "image_platform": "linux/arm64",
-  "entrypoint": "/usr/local/bin/gt06",
+  "entrypoint": "/app",
   "args": [],
   "env": [
     "CONNECTOR_SERVICE_IDENTIFIER=gt06",

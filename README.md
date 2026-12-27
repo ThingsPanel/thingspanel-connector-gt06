@@ -1,0 +1,11 @@
+# GT06 (Concox v1.8.1 subset)
+
+Apache-2.0 candidate, for monitoring fleet/assets only with explicit authorization. Read-only TCP uplink: 0x7878 framing, CRC-ITU/X25, BCD login, login and heartbeat acknowledgement, v1.8.1 0x12 GPS+LBS location frames. No 0x7979 variants, alarms, LBS positioning, direct commands, SMS, microphone, vehicle control, or remote configuration. Coordinates are accepted only for valid fixes with sane ranges, satellite count and UTC timestamps within the last 2h (5-minute future clock tolerance); old or duplicate fixes within an active connection are discarded. No GPS location is synthesized. Protocol date/time assumed UTC; confirm target firmware.
+
+## Authorization and deployment
+
+The protocol lacks cryptographic authentication/encryption; IMEI alone is not a secret. Run only through an authenticated, isolated private network/gateway under the asset owner's control, never expose public plaintext listener. Default listener 127.0.0.1:9002; explicit operator env `TRACKER_PRIVATE_NETWORK_APPROVED=yes` required for non-loopback. Configure `TRACKER_ALLOWLIST_JSON`, mapping only individually authorized tracker IDs (15 digits) to pre-provisioned unique ThingsPanel device numbers, e.g. `{"123456789012345":"fleet-demo"}` (synthetic ID). Do not make it a tenant-editable form. No automatic listing/enrollment; use configured direct device and managed SDK DeviceConfig identity. MQTT credentials are retrieved for that specific bound device; no publication on missing/mismatched device. Duplicate concurrent sessions rejected. Do not use this for personal tracking without informed consent; limit tenant access and retention.
+
+Run `go test ./...` and `go build -buildvcs=false .`. Dockerfile, manifest and catalog examples require real image/digest, admin-controlled network mapping, authorized provisioning, signing and platform validation. SDK runtime uses connector ID gt06. Local tests use net.Pipe fixture, not real devices.
+
+Source: [Concox GT06 protocol v1.8.1](https://www.traccar.org/protocol/5023-gt06/GT06_GPS_Tracker_Communication_Protocol_v1.8.1.pdf), sections 4, 5.1, 5.2, 5.4. License subject to maintainer confirmation of SDK and third-party dependency terms.

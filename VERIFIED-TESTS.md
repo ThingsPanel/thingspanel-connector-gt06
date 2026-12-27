@@ -1,0 +1,3 @@
+# Verified locally 2026-12-27
+
+Go 1.25.5/Linux amd64. `go test -p 1 -count=1 -v ./...` PASS 4/4 and `go build -p 1 -buildvcs=false .` exit 0. TestVendorLogin checks documented frame/CRC and ACK; TestSession checks authenticated-by-preprovisioned-ID local net.Pipe login, signed GPS fields and heartbeat ACK; TestBadFrame rejects malformed CRC and duplicate provisioning; TestUnauthorized rejects an unlisted device. IMEI mapping is not cryptographic authentication; isolated authorized private transport remains required. No device data, real tracker, actual TCP network deployment, MQTT, Docker or signed install/UI tested.
